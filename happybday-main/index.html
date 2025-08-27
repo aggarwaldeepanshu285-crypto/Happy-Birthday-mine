@@ -1,0 +1,229 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>Happy Birthday My Friend 🎉</title>
+  <link type="text/css" rel="stylesheet" href="./file/default.css">
+  <script type="text/javascript" src="./file/jquery.min.js"></script>
+  <script type="text/javascript" src="./file/jscex.min.js"></script>
+  <script type="text/javascript" src="./file/jscex-parser.js"></script>
+  <script type="text/javascript" src="./file/jscex-jit.js"></script>
+  <script type="text/javascript" src="./file/jscex-builderbase.min.js"></script>
+  <script type="text/javascript" src="./file/jscex-async.min.js"></script>
+  <script type="text/javascript" src="./file/jscex-async-powerpack.min.js"></script>
+  <script type="text/javascript" src="./file/functions.js" charset="utf-8"></script>
+  <script type="text/javascript" src="./file/love.js" charset="utf-8"></script>
+  <script>
+    function playAudio() {
+      var audio = document.getElementById("myAudio");
+      if (audio) audio.play().catch(()=>{});
+    }
+  </script>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      overflow-x: hidden;
+      /* Fun colorful gradient background */
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4, #fbc2eb, #a1c4fd, #c2e9fb);
+      background-size: 400% 400%;
+      animation: gradientShift 15s ease infinite;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    #main { text-align: center; padding-top: 20px; }
+
+    /* Clock */
+    #clock-box {
+      margin: 16px auto 8px;
+      font-size: 22px;
+      font-weight: 700;
+      text-align: center;
+      position: relative;
+      z-index: 10;
+      display: block;
+    }
+    #clock {
+      color: #222;
+      background: rgba(255,255,255,0.7);
+      padding: 6px 12px;
+      border-radius: 12px;
+      box-shadow: 0 0 8px rgba(0,0,0,0.15);
+      animation: bounce 2s infinite;
+      display: inline-block;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    /* Messages */
+    #code {
+      display: none;
+      margin: 20px auto;
+      font-size: 20px;
+      line-height: 1.8em;
+      color: #333;
+      font-weight: 500;
+      background: rgba(255,255,255,0.6);
+      padding: 15px;
+      border-radius: 15px;
+      width: fit-content;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    /* Canvas glow */
+    #canvas {
+      max-width: 100%;
+      height: auto;
+      position: relative;
+      z-index: 1;
+      filter: drop-shadow(0 0 8px rgba(0,0,0,.2));
+    }
+  </style>
+</head>
+<body>
+  <div id="main">
+    <audio autoplay="autoplay" id="myAudio" loop>
+      <source src="aud.mp3" type="audio/mp3" />
+    </audio>
+
+    <div id="wrap">
+      <div id="text">
+        <div id="code">
+          <span class="say">🎉 Happiest Birthday, My Dear Friend 🥳</span><br>
+          <span class="say">🌟 You deserve all the happiness in the world</span><br>
+          <span class="say">🍰 May your day be filled with cake, laughter and joy</span><br>
+          <span class="say">🎈 Thank you for being such an amazing friend</span><br>
+          <span class="say">💫 Cheers to more adventures together!</span><br>
+          <span class="say">💌 Always rooting for you,</span><br>
+          <span class="say">Your friend 😊</span><br>
+        </div>
+      </div>
+
+      <!-- Fun Clock -->
+      <div id="clock-box">
+        <span id="clock">Loading...</span>
+      </div>
+
+      <!-- Canvas tree -->
+      <canvas id="canvas" width="1100" height="680"></canvas>
+    </div>
+  </div>
+
+  <!-- Animation Scripts -->
+  <script>
+  (function() {
+    var canvas = $('#canvas');
+    if (!canvas[0] || !canvas[0].getContext) { return; }
+
+    var width = canvas.width();
+    var height = canvas.height();
+    canvas.attr("width", width);
+    canvas.attr("height", height);
+
+    var opts = {
+      seed: { x: width / 2 - 20, color: "rgb(50, 180, 80)", scale: 2 },
+      branch: [
+        [535,680,570,250,500,200,30,100,[
+          [540,500,455,417,340,400,13,100,[[450,435,434,430,394,395,2,40]]],
+          [550,445,600,356,680,345,12,100,[[578,400,648,409,661,426,3,80]]],
+          [539,281,537,248,534,217,3,40],
+          [546,397,413,247,328,244,9,80,[
+            [427,286,383,253,371,205,2,40],
+            [498,345,435,315,395,330,4,60]
+          ]],
+          [546,357,608,252,678,221,6,100,[
+            [590,293,646,277,648,271,2,80]
+          ]]
+        ]]
+      ],
+      bloom: { num: 600, width: 1080, height: 650 },
+      footer: { width: 1200, height: 5, speed: 10 }
+    };
+
+    var tree = new Tree(canvas[0], width, height, opts);
+    var seed = tree.seed;
+    var foot = tree.footer;
+    var hold = 1;
+
+    canvas.on('click', function(e) {
+      playAudio();
+      var offset = canvas.offset(), x = e.pageX - offset.left, y = e.pageY - offset.top;
+      if (seed.hover(x, y)) {
+        hold = 0;
+        canvas.off('click mousemove').removeClass('hand');
+      }
+    }).on('mousemove', function(e) {
+      var offset = canvas.offset(), x = e.pageX - offset.left, y = e.pageY - offset.top;
+      canvas.toggleClass('hand', seed.hover(x, y));
+    });
+
+    var seedAnimate = eval(Jscex.compile("async", function () {
+      seed.draw();
+      while (hold) { $await(Jscex.Async.sleep(10)); }
+      while (seed.canScale()) { seed.scale(0.95); $await(Jscex.Async.sleep(10)); }
+      while (seed.canMove()) { seed.move(0, 2); foot.draw(); $await(Jscex.Async.sleep(10)); }
+    }));
+    var growAnimate = eval(Jscex.compile("async", function () {
+      do { tree.grow(); $await(Jscex.Async.sleep(10)); } while (tree.canGrow());
+    }));
+    var flowAnimate = eval(Jscex.compile("async", function () {
+      do { tree.flower(2); $await(Jscex.Async.sleep(10)); } while (tree.canFlower());
+    }));
+    var moveAnimate = eval(Jscex.compile("async", function () {
+      tree.snapshot("p1", 240, 0, 610, 680);
+      while (tree.move("p1", 500, 0)) { foot.draw(); $await(Jscex.Async.sleep(10)); }
+      foot.draw();
+      tree.snapshot("p2", 500, 0, 610, 680);
+      canvas.parent().css("background", "url(" + tree.toDataURL('image/png') + ")");
+      canvas.css("background", "#fff");
+      $await(Jscex.Async.sleep(300));
+      canvas.css("background", "none");
+    }));
+    var textAnimate = eval(Jscex.compile("async", function () {
+      $("#code").show().typewriter();
+    }));
+    var runAsync = eval(Jscex.compile("async", function () {
+      $await(seedAnimate()); $await(growAnimate()); $await(flowAnimate()); $await(moveAnimate()); textAnimate().start();
+    }));
+    runAsync().start();
+  })();
+  </script>
+
+  <!-- Live Clock -->
+  <script>
+    (function(){
+      var startDate = new Date(2005, 7, 28, 0, 0, 0); // 28 Aug 2005
+      function updateClock() {
+        var el = document.getElementById('clock');
+        if (!el) return;
+        var now = new Date();
+        var diff = now.getTime() - startDate.getTime();
+        if (diff < 0) diff = 0;
+
+        var days = Math.floor(diff / 86400000);
+        var hours = Math.floor((diff % 86400000) / 3600000);
+        var minutes = Math.floor((diff % 3600000) / 60000);
+        var seconds = Math.floor((diff % 60000) / 1000);
+
+        el.textContent = "🎂 " + days + " days, " + hours + " hrs, " + minutes + " min, " + seconds + " sec 🎈";
+      }
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", function(){
+          updateClock();
+          setInterval(updateClock, 1000);
+        });
+      } else {
+        updateClock();
+        setInterval(updateClock, 1000);
+      }
+    })();
+  </script>
+</body>
+</html>
